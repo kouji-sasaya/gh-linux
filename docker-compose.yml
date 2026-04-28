@@ -1,0 +1,15 @@
+services:
+  gh-linux:
+    image: gh-linux
+    build:
+      context: .
+      network: host
+      dockerfile: Dockerfile
+    working_dir: /workdir
+    volumes:
+      - .:/workdir
+      - ~/.gitconfig:/home/$(id -un)/.gitconfig
+    tty: true
+    stdin_open: true
+    environment:
+      - TERM=xterm-256color
